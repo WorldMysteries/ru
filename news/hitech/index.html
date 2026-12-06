@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETIC // HI-TECH — Журнал о технологиях будущего</title>
+  <meta name="description" content="Стильное медиа о высоких технологиях, ИИ, робототехнике и микроэлектронике с динамической загрузкой новостей из JSON." />
+
+  <!-- Fonts with full Cyrillic support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-canvas: #f7f8fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eff2f6;
+      --bg-glass: rgba(247, 248, 250, 0.82);
+
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-cyan: #0ea5e9;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-glow: rgba(37, 99, 235, 0.18);
+
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.1);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.1);
+      --danger: #dc2626;
+
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 36px -8px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 28px 60px -12px rgba(15, 23, 42, 0.14);
+
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Utility Container */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.28s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--ink-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-accent-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(37, 99, 235, 0.15);
+    }
+
+    .btn-accent-soft:hover {
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--ink-primary) 0%, #1e293b 100%);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+      transition: transform 0.35s var(--ease-out-expo), background 0.3s ease;
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-6deg) scale(1.06);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-cyan) 100%);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+      background: rgba(15, 23, 42, 0.05);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bookmark-pill {
+      position: relative;
+    }
+
+    .bookmark-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .bookmark-badge.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Telemetry Ticker */
+    .telemetry-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .telemetry-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 0;
+      flex-wrap: wrap;
+    }
+
+    .telemetry-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--success);
+      animation: pulseRing 2s infinite ease-out;
+    }
+
+    .pulse-dot.warning {
+      background: var(--warning);
+    }
+    .pulse-dot.warning::after {
+      border-color: var(--warning);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .telemetry-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .micro-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .micro-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Hero Section with Interactive Canvas */
+    .hero {
+      position: relative;
+      padding: 56px 0 48px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(247,248,250,0.92) 100%);
+    }
+
+    #tech-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-content a,
+    .hero-content button,
+    .hero-content .interactive-card {
+      pointer-events: auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.15rem, 4.2vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--ink-primary);
+      margin-bottom: 18px;
+    }
+
+    .hero-title .gradient-text {
+      background: linear-gradient(120deg, var(--accent) 0%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 540px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease;
+    }
+
+    .metric-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Featured Hero Card */
+    .hero-featured {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo), border-color 0.3s ease;
+    }
+
+    .hero-featured:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .hero-featured-img-wrap {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .hero-featured-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+
+    .hero-featured:hover .hero-featured-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-featured-body {
+      padding: 22px 24px 24px;
+    }
+
+    .hero-featured-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-featured-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.28rem;
+      line-height: 1.3;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+      transition: color 0.25s ease;
+    }
+
+    .hero-featured:hover .hero-featured-title {
+      color: var(--accent);
+    }
+
+    .hero-featured-desc {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .read-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .read-more-link svg {
+      transition: transform 0.28s var(--ease-out-expo);
+    }
+
+    .hero-featured:hover .read-more-link svg,
+    .news-card:hover .read-more-link svg {
+      transform: translateX(5px);
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    /* Filter & Search Bar */
+    .controls-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .sort-select {
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .sort-select:focus,
+    .sort-select:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.24s var(--ease-out-expo);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    .filter-pill.active {
+      background: var(--ink-primary);
+      color: #ffffff;
+      border-color: var(--ink-primary);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+
+    /* News Grid & Spotlight Hover Cards */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .news-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo), border-color 0.3s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    /* Interactive Cursor Spotlight */
+    .news-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mx) var(--my),
+        rgba(37, 99, 235, 0.08),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .news-card:hover::before {
+      opacity: 1;
+    }
+
+    .news-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(37, 99, 235, 0.45);
+    }
+
+    .card-media {
+      position: relative;
+      height: 196px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-out-expo);
+    }
+
+    .news-card:hover .card-media img {
+      transform: scale(1.06);
+    }
+
+    .card-cat {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .card-bookmark-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .card-bookmark-btn:hover {
+      transform: scale(1.1);
+      color: var(--accent);
+      background: #ffffff;
+    }
+
+    .card-bookmark-btn.saved {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+      transition: color 0.25s ease;
+    }
+
+    .news-card:hover .card-title {
+      color: var(--accent);
+    }
+
+    .card-excerpt {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    /* Architecture & Daily Workflow Banner */
+    .workflow-section {
+      padding: 48px 0 68px;
+    }
+
+    .workflow-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .workflow-steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .workflow-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      transition: border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .workflow-step:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .code-preview {
+      background: #f1f5f9;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #1e293b;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(6px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px) scale(0.98);
+      transition: transform 0.35s var(--ease-out-expo);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 16px;
+      float: right;
+      margin: 16px 16px 0 0;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--ink-primary);
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--ink-primary);
+      color: #ffffff;
+      transform: rotate(90deg);
+    }
+
+    .reader-hero {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      background: var(--bg-subtle);
+      display: block;
+    }
+
+    .reader-body {
+      padding: 32px 40px 42px;
+    }
+
+    .reader-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: var(--ink-primary);
+    }
+
+    .reader-subtitle {
+      font-size: 1.1rem;
+      color: var(--ink-secondary);
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reader-text p {
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: #1e293b;
+      margin-bottom: 18px;
+    }
+
+    .reader-actions {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* CMS Studio Modal */
+    .cms-panel {
+      max-width: 920px;
+      padding: 28px 32px 32px;
+    }
+
+    .cms-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .cms-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .cms-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cms-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .preset-thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .preset-thumb {
+      width: 58px;
+      height: 38px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .preset-thumb:hover {
+      transform: scale(1.06);
+      border-color: var(--accent);
+    }
+
+    .preset-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cms-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .cms-table th,
+    .cms-table td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cms-table th {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Back to Top Floating Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      z-index: 90;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.3s var(--ease-out-expo);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.35s var(--ease-out-expo);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .workflow-card {
+        grid-template-columns: 1fr;
+      }
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-metrics {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .metric-box {
+        padding: 10px;
+      }
+      .reader-body {
+        padding: 22px 20px 28px;
+      }
+      .cms-panel {
+        padding: 20px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-smooth>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </span>
+        <span class="brand-title">
+          KINETIC
+          <span class="brand-tag">HI-TECH</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#feed" class="nav-link" data-smooth>Лента новостей</a>
+        <a href="#workflow" class="nav-link" data-smooth>Как обновлять JSON</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-secondary btn-icon bookmark-pill" id="btn-filter-saved" title="Сохранённые статьи">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="bookmark-badge" id="bookmark-count">0</span>
+        </button>
+
+        <button class="btn btn-primary" id="btn-open-cms">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Добавить новость</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live JSON Fetch Telemetry Strip -->
+  <div class="telemetry-bar" id="top">
+    <div class="container telemetry-inner">
+      <div class="telemetry-status">
+        <span class="pulse-dot" id="sync-dot"></span>
+        <span id="sync-status-text">Подключение к <strong>news.json</strong> через fetch...</span>
+      </div>
+      <div class="telemetry-controls">
+        <label class="micro-btn" for="quick-import-input" title="Загрузить news.json с диска">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>Импорт JSON</span>
+        </label>
+        <input type="file" id="quick-import-input" accept=".json,application/json" hidden />
+
+        <button class="micro-btn" id="btn-refresh-feed" title="Повторить fetch('./news.json')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>Обновить (fetch)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section with Interactive Neural Lattice Canvas -->
+  <section class="hero">
+    <canvas id="tech-canvas" aria-hidden="true"></canvas>
+
+    <div class="container hero-content">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span>●</span>
+            <span>PURE HTML + FETCH JSON ENGINE</span>
+          </div>
+          <h1 class="hero-title">
+            Технологии будущего в <span class="gradient-text">ясном фокусе</span>
+          </h1>
+          <p class="hero-subtitle">
+            Ежедневный дайджест о микроэлектронике, искусственном интеллекте, фотонике и робототехнике. Работает на чистом HTML/CSS/JS с динамической загрузкой статей из <code>news.json</code>.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#feed" class="btn btn-primary" data-smooth>
+              <span>Читать свежие новости</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button class="btn btn-secondary" id="btn-hero-cms">
+              <span>Открыть CMS-студию</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <div class="metric-val" id="stat-total">0</div>
+              <div class="metric-label">Материалов</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val" id="stat-categories">0</div>
+              <div class="metric-label">Категорий</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val" id="stat-latency">—</div>
+              <div class="metric-label">Fetch время</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Story Card (Populated dynamically from news.json) -->
+        <article class="hero-featured interactive-card" id="hero-featured-card">
+          <div class="hero-featured-img-wrap">
+            <img id="hero-feat-img" src="https://images.pexels.com/photos/7174683/pexels-photo-7174683.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Главный материал" />
+            <span class="featured-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent);">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>Главное сегодня</span>
+            </span>
+          </div>
+          <div class="hero-featured-body">
+            <div class="hero-featured-meta">
+              <span id="hero-feat-cat">Загрузка...</span>
+              <span id="hero-feat-date">—</span>
+            </div>
+            <h2 class="hero-featured-title" id="hero-feat-title">Синхронизация ленты новостей...</h2>
+            <p class="hero-featured-desc" id="hero-feat-desc">Получаем актуальные статьи из news.json.</p>
+            <span class="read-more-link">
+              <span>Открыть статью</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main News Feed Section -->
+  <section class="section" id="feed">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">// Live JSON Feed</div>
+          <h2 class="section-title">Лента публикаций</h2>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <span id="results-counter" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-muted);"></span>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="controls-bar reveal">
+        <div class="controls-top">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" class="search-input" id="search-input" placeholder="Поиск по заголовкам, технологиям или тегам..." />
+          </div>
+
+          <select class="sort-select" id="sort-select" aria-label="Сортировка новостей">
+            <option value="newest">Сначала свежие</option>
+            <option value="oldest">Сначала ранние</option>
+            <option value="popular">По популярности</option>
+          </select>
+        </div>
+
+        <div class="filter-pills" id="category-pills">
+          <!-- Generated dynamically from news.json -->
+        </div>
+      </div>
+
+      <!-- News Cards Grid -->
+      <div class="news-grid" id="news-grid">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Simple Daily Content Management Architecture Section -->
+  <section class="workflow-section" id="workflow">
+    <div class="container">
+      <div class="workflow-card reveal">
+        <div>
+          <div class="section-kicker">// Content Architecture</div>
+          <h2 class="section-title" style="margin-bottom: 12px;">Как добавлять новости по несколько раз в день</h2>
+          <p style="color: var(--ink-secondary); font-size: 0.96rem;">
+            Сайт полностью статичен и не требует базы данных. Все публикации хранятся в файле <code>news.json</code> рядом с <code>index.html</code> и подгружаются через <code>fetch()</code> без кэширования.
+          </p>
+
+          <div class="workflow-steps">
+            <div class="workflow-step">
+              <span class="step-num">01</span>
+              <div>
+                <strong style="font-size: 0.94rem;">Через встроенную CMS-студию (в 2 клика)</strong>
+                <p style="font-size: 0.85rem; color: var(--ink-secondary);">Нажмите «+ Добавить новость», заполните поля, посмотрите статью в ленте и скачайте готовый обновлённый <code>news.json</code>.</p>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num">02</span>
+              <div>
+                <strong style="font-size: 0.94rem;">Прямое редактирование news.json</strong>
+                <p style="font-size: 0.85rem; color: var(--ink-secondary);">Добавьте новый JSON-объект в начало массива <code>articles</code> — интерфейс автоматически обновит категории, счётчики и главный блок.</p>
+              </div>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num">03</span>
+              <div>
+                <strong style="font-size: 0.94rem;">Автоматизация (Telegram-бот / GitHub Actions)</strong>
+                <p style="font-size: 0.85rem; color: var(--ink-secondary);">Единая плоская схема JSON позволяет любому скрипту дописывать новости в файл и деплоить сайт за секунды.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-primary" id="btn-workflow-cms">Открыть форму добавления</button>
+            <button class="btn btn-secondary" id="btn-download-json-direct">Скачать текущий news.json</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="code-preview">
+            <div class="code-header">
+              <span>news.json // шаблон статьи</span>
+              <button class="micro-btn" id="btn-copy-template">Копировать шаблон</button>
+            </div>
+<pre id="json-template-code">{
+  "id": "ht-2026-0330-04",
+  "title": "Заголовок новой статьи",
+  "subtitle": "Короткий лид для карточки",
+  "category": "AI & Нейросети",
+  "date": "2026-03-30T16:00:00+03:00",
+  "readTime": "3 мин",
+  "author": "Редакция KINETIC",
+  "featured": false,
+  "views": 1,
+  "image": "https://images.pexels.com/...",
+  "tags": ["AI", "Hardware"],
+  "content": [
+    "Первый абзац новости...",
+    "Второй абзац с деталями..."
+  ]
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--ink-primary);">KINETIC // HI-TECH</strong> — Pure HTML5, CSS3 &amp; Vanilla JS. Data powered by <code>news.json</code>.
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.78rem;">
+        © 2026 • Light Editorial System
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="reader-modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+      <button class="modal-close" id="reader-close" aria-label="Закрыть статью">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img class="reader-hero" id="reader-img" src="" alt="" />
+      <div class="reader-body">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+          <span class="tag-chip" style="color: var(--accent); border-color: rgba(37,99,235,0.25); background: var(--accent-soft);" id="reader-cat"></span>
+          <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);" id="reader-meta"></span>
+        </div>
+        <h2 class="reader-title" id="reader-title"></h2>
+        <p class="reader-subtitle" id="reader-subtitle"></p>
+        <div class="reader-text" id="reader-content"></div>
+
+        <div class="card-tags" id="reader-tags" style="margin-top: 22px;"></div>
+
+        <div class="reader-actions">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" id="reader-bookmark-btn">Сохранить</button>
+            <button class="btn btn-secondary" id="reader-share-btn">Скопировать ссылку</button>
+          </div>
+          <button class="btn btn-primary" id="reader-next-btn">
+            <span>Следующая статья</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CMS Studio Modal -->
+  <div class="modal-backdrop" id="cms-modal" aria-hidden="true">
+    <div class="modal-panel cms-panel" role="dialog" aria-modal="true" aria-labelledby="cms-title">
+      <button class="modal-close" id="cms-close" style="margin: 0;" aria-label="Закрыть CMS">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="cms-header">
+        <div>
+          <div class="section-kicker">// Editorial CMS Studio</div>
+          <h2 id="cms-title" style="font-family: var(--font-display); font-weight: 800; font-size: 1.45rem;">Управление контентом news.json</h2>
+        </div>
+      </div>
+
+      <div class="cms-tabs">
+        <button class="cms-tab active" data-cms-tab="create">+ Новая новость</button>
+        <button class="cms-tab" data-cms-tab="manage">Список статей и экспорт</button>
+        <button class="cms-tab" data-cms-tab="raw">Предпросмотр JSON</button>
+      </div>
+
+      <!-- Tab 1: Create Article -->
+      <div id="cms-tab-create">
+        <form id="cms-create-form" class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="f-title">Заголовок новости *</label>
+            <input class="form-input" id="f-title" required placeholder="Например: Новый нейрочип снизил задержку инференса в 4 раза" />
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="f-subtitle">Краткий анонс (лид) *</label>
+            <input class="form-input" id="f-subtitle" required placeholder="Одно-два ёмких предложения для карточки в ленте" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-category">Категория</label>
+            <select class="form-select" id="f-category">
+              <option value="AI & Нейросети">AI &amp; Нейросети</option>
+              <option value="Чипы и Железо">Чипы и Железо</option>
+              <option value="Робототехника">Робототехника</option>
+              <option value="Квантовые вычисления">Квантовые вычисления</option>
+              <option value="Энергия и GreenTech">Энергия и GreenTech</option>
+              <option value="Пространственный Web">Пространственный Web</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-author">Автор</label>
+            <input class="form-input" id="f-author" value="Редакция KINETIC" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-readtime">Время чтения</label>
+            <input class="form-input" id="f-readtime" value="4 мин" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="f-tags">Теги (через запятую)</label>
+            <input class="form-input" id="f-tags" placeholder="ИИ, Полупроводники, Стартап" />
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="f-image">
+              <span>URL обложки</span>
+              <span style="font-weight: 400; color: var(--ink-muted);">или выберите пресет ниже</span>
+            </label>
+            <input class="form-input" id="f-image" value="https://images.pexels.com/photos/3520692/pexels-photo-3520692.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" />
+            <div class="preset-thumbs" id="preset-thumbs"></div>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="f-content">Текст статьи (каждый абзац с новой строки) *</label>
+            <textarea class="form-textarea" id="f-content" required placeholder="Введите первый абзац...&#10;&#10;Введите второй абзац..."></textarea>
+          </div>
+
+          <div class="form-group full" style="flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 6px;">
+            <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem;">
+              <input type="checkbox" id="f-featured" />
+              <span>Закрепить в главном блоке Hero</span>
+            </label>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary">Опубликовать в ленту</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 2: Manage & Export -->
+      <div id="cms-tab-manage" hidden>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+          <button class="btn btn-primary" id="cms-download-json">Скачать news.json</button>
+          <button class="btn btn-secondary" id="cms-copy-json">Копировать весь JSON</button>
+          <button class="btn btn-secondary" id="cms-reset-local" style="color: var(--danger);">Сбросить локальные черновики</button>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="cms-table">
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Заголовок</th>
+                <th>Категория</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="cms-articles-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Raw JSON -->
+      <div id="cms-tab-raw" hidden>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <span style="font-size: 0.88rem; color: var(--ink-secondary);">Актуальное содержимое для файла <code>news.json</code></span>
+          <button class="btn btn-accent-soft" id="cms-copy-raw">Копировать</button>
+        </div>
+        <pre class="code-preview" id="cms-raw-pre" style="max-height: 420px; overflow: auto;"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Наверх">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. FALLBACK SNAPSHOT (used only if file:// CORS blocks fetch)
+      ========================================================= */
+      const FALLBACK_DATA = {
+        meta: {
+          title: 'KINETIC // HI-TECH',
+          version: '1.2',
+          updatedAt: '2026-03-30T14:30:00+03:00'
+        },
+        articles: [
+          {
+            id: 'ht-2026-0330-01',
+            title: 'Фотонные нейропроцессоры выходят на частоту 100 ГГц при энергопотреблении менее 15 Вт',
+            subtitle: 'Кремниевая фотоника заменяет медные интерконнекты в кластерах инференса нового поколения.',
+            category: 'Чипы и Железо',
+            date: '2026-03-30T14:15:00+03:00',
+            readTime: '4 мин',
+            author: 'Артем Соколов',
+            featured: true,
+            views: 1840,
+            image: 'https://images.pexels.com/photos/7174683/pexels-photo-7174683.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+            tags: ['Фотоника', 'ИИ-ускорители', 'Кремний'],
+            content: [
+              'Исследовательский консорциум представил архитектуру гибридного оптико-кремниевого ускорителя, в котором матричное умножение выполняется с помощью когерентных лазерных импульсов внутри волноводов из нитрида кремния.',
+              'Главным барьером последних десяти лет оставалась интеграция источников света и модуляторов на единую подложку по стандартному техпроцессу. Новая технология термооптической настройки позволила снизить задержку переключения до 8 пикосекунд.'
+            ]
+          },
+          {
+            id: 'ht-2026-0330-02',
+            title: 'Автономные гуманоидные манипуляторы получили тактильную «кожу» с разрешением 400 точек/см²',
+            subtitle: 'Новая эластомерная матрица позволяет роботам удерживать хрупкое стекло и вдевать нить без калибровки.',
+            category: 'Робототехника',
+            date: '2026-03-30T11:40:00+03:00',
+            readTime: '5 мин',
+            author: 'Елена Крылова',
+            featured: false,
+            views: 1320,
+            image: 'https://images.pexels.com/photos/8439004/pexels-photo-8439004.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+            tags: ['Сенсорика', 'Манипуляторы', 'Механика'],
+            content: [
+              'Лаборатория промышленной робототехники опубликовала открытые спецификации пьезорезистивного покрытия для пальцев антропоморфных роботов.',
+              'Обратная связь передаётся в локальный контроллер с частотой 2 кГц. Благодаря этому нейросетевая модель корректирует хват раньше, чем объект начнёт выскальзывать.'
+            ]
+          },
+          {
+            id: 'ht-2026-0330-03',
+            title: 'Локальные ИИ-агенты в браузере: WebGPU и квантование 2-bit меняют архитектуру веб-приложений',
+            subtitle: 'Почему облачные API всё чаще уступают вычислениям прямо на NPU пользовательских ноутбуков.',
+            category: 'AI & Нейросети',
+            date: '2026-03-30T09:10:00+03:00',
+            readTime: '6 мин',
+            author: 'Максим Ветер',
+            featured: false,
+            views: 2190,
+            image: 'https://images.pexels.com/photos/36169773/pexels-photo-36169773.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+            tags: ['WebGPU', 'Edge AI', 'Приватность'],
+            content: [
+              'Разработчики браузерных движков завершили стандартизацию низкоуровневого доступа к нейронным сопроцессорам (WebNN) в связке с WebGPU.',
+              'Новые методы калибровочного квантования сохраняют до 96% точности исходной модели при сжатии весов до 2.25 бита на параметр.'
+            ]
+          }
+        ]
+      };
+
+      const IMAGE_PRESETS = [
+        'https://images.pexels.com/photos/3520692/pexels-photo-3520692.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+        'https://images.pexels.com/photos/7174683/pexels-photo-7174683.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+        'https://images.pexels.com/photos/8439004/pexels-photo-8439004.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+        'https://images.pexels.com/photos/36169773/pexels-photo-36169773.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+        'https://images.pexels.com/photos/28767589/pexels-photo-28767589.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200',
+        'https://images.pexels.com/photos/3331814/pexels-photo-3331814.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200'
+      ];
+
+      /* =========================================================
+         2. APPLICATION STATE
+      ========================================================= */
+      const STORAGE_DRAFT_KEY = 'kinetic_hitech_draft_v1';
+      const STORAGE_BOOKMARKS_KEY = 'kinetic_hitech_bookmarks_v1';
+
+      const state = {
+        meta: {},
+        articles: [],
+        activeCategory: 'Все',
+        searchQuery: '',
+        sortBy: 'newest',
+        onlySaved: false,
+        bookmarks: new Set(JSON.parse(localStorage.getItem(STORAGE_BOOKMARKS_KEY) || '[]')),
+        currentReaderId: null,
+        sourceMode: 'fetch',
+        hasLocalChanges: false
+      };
+
+      /* =========================================================
+         3. DOM REFERENCES
+      ========================================================= */
+      const els = {
+        scrollProgress: document.getElementById('scroll-progress'),
+        siteHeader: document.getElementById('site-header'),
+        syncDot: document.getElementById('sync-dot'),
+        syncText: document.getElementById('sync-status-text'),
+        btnRefresh: document.getElementById('btn-refresh-feed'),
+        quickImportInput: document.getElementById('quick-import-input'),
+
+        statTotal: document.getElementById('stat-total'),
+        statCategories: document.getElementById('stat-categories'),
+        statLatency: document.getElementById('stat-latency'),
+
+        heroFeaturedCard: document.getElementById('hero-featured-card'),
+        heroFeatImg: document.getElementById('hero-feat-img'),
+        heroFeatCat: document.getElementById('hero-feat-cat'),
+        heroFeatDate: document.getElementById('hero-feat-date'),
+        heroFeatTitle: document.getElementById('hero-feat-title'),
+        heroFeatDesc: document.getElementById('hero-feat-desc'),
+
+        searchInput: document.getElementById('search-input'),
+        sortSelect: document.getElementById('sort-select'),
+        categoryPills: document.getElementById('category-pills'),
+        newsGrid: document.getElementById('news-grid'),
+        resultsCounter: document.getElementById('results-counter'),
+
+        btnFilterSaved: document.getElementById('btn-filter-saved'),
+        bookmarkCount: document.getElementById('bookmark-count'),
+
+        readerModal: document.getElementById('reader-modal'),
+        readerClose: document.getElementById('reader-close'),
+        readerImg: document.getElementById('reader-img'),
+        readerCat: document.getElementById('reader-cat'),
+        readerMeta: document.getElementById('reader-meta'),
+        readerTitle: document.getElementById('reader-title'),
+        readerSubtitle: document.getElementById('reader-subtitle'),
+        readerContent: document.getElementById('reader-content'),
+        readerTags: document.getElementById('reader-tags'),
+        readerBookmarkBtn: document.getElementById('reader-bookmark-btn'),
+        readerShareBtn: document.getElementById('reader-share-btn'),
+        readerNextBtn: document.getElementById('reader-next-btn'),
+
+        cmsModal: document.getElementById('cms-modal'),
+        cmsClose: document.getElementById('cms-close'),
+        cmsForm: document.getElementById('cms-create-form'),
+        cmsArticlesTbody: document.getElementById('cms-articles-tbody'),
+        cmsRawPre: document.getElementById('cms-raw-pre'),
+        presetThumbs: document.getElementById('preset-thumbs'),
+
+        backToTop: document.getElementById('back-to-top'),
+        toastContainer: document.getElementById('toast-container')
+      };
+
+      /* =========================================================
+         4. UTILITIES
+      ========================================================= */
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        els.toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(10px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2800);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatRuDate(isoString) {
+        const d = new Date(isoString);
+        if (Number.isNaN(d.getTime())) return isoString;
+        const now = new Date();
+        const isSameDay =
+          d.getFullYear() === now.getFullYear() &&
+          d.getMonth() === now.getMonth() &&
+          d.getDate() === now.getDate();
+
+        const timeStr = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        if (isSameDay) return `Сегодня, ${timeStr}`;
+
+        return d.toLocaleDateString('ru-RU', {
+          day: 'numeric',
+          month: 'short',
+          year: d.getFullYear() !== now.getFullYear() ? 'numeric' : undefined
+        }) + `, ${timeStr}`;
+      }
+
+      function getFilteredArticles() {
+        let list = [...state.articles];
+
+        if (state.onlySaved) {
+          list = list.filter((a) => state.bookmarks.has(a.id));
+        }
+
+        if (state.activeCategory !== 'Все') {
+          list = list.filter((a) => a.category === state.activeCategory);
+        }
+
+        if (state.searchQuery.trim()) {
+          const q = state.searchQuery.trim().toLowerCase();
+          list = list.filter((a) => {
+            const hay = [
+              a.title,
+              a.subtitle,
+              a.category,
+              a.author,
+              ...(a.tags || []),
+              ...(a.content || [])
+            ].join(' ').toLowerCase();
+            return hay.includes(q);
+          });
+        }
+
+        list.sort((a, b) => {
+          if (state.sortBy === 'popular') return (b.views || 0) - (a.views || 0);
+          const ta = new Date(a.date).getTime() || 0;
+          const tb = new Date(b.date).getTime() || 0;
+          return state.sortBy === 'oldest' ? ta - tb : tb - ta;
+        });
+
+        return list;
+      }
+
+      function buildExportJson() {
+        return JSON.stringify(
+          {
+            meta: {
+              ...state.meta,
+              title: state.meta.title || 'KINETIC // HI-TECH',
+              version: state.meta.version || '1.2',
+              updatedAt: new Date().toISOString()
+            },
+            articles: state.articles
+          },
+          null,
+          2
+        );
+      }
+
+      function downloadJsonFile() {
+        const blob = new Blob([buildExportJson()], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'news.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Файл news.json скачан — замените им файл на сервере');
+      }
+
+      /* =========================================================
+         5. FETCH NEWS.JSON + LOCAL DRAFT MERGE
+      ========================================================= */
+      async function loadNewsFeed(ignoreDraft = false) {
+        const start = performance.now();
+        els.syncDot.classList.remove('warning');
+        els.syncText.innerHTML = 'Загрузка <strong>news.json</strong> через fetch...';
+
+        try {
+          const response = await fetch(`./news.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+
+          const ms = Math.max(1, Math.round(performance.now() - start));
+          state.meta = data.meta || {};
+          state.articles = Array.isArray(data.articles) ? data.articles : [];
+          state.sourceMode = 'fetch';
+          els.statLatency.textContent = `${ms} мс`;
+
+          const draftRaw = !ignoreDraft && localStorage.getItem(STORAGE_DRAFT_KEY);
+          if (draftRaw) {
+            try {
+              const draft = JSON.parse(draftRaw);
+              if (Array.isArray(draft.articles) && draft.articles.length) {
+                state.articles = draft.articles;
+                state.hasLocalChanges = true;
+              }
+            } catch (_) {}
+          }
+
+          updateSyncStatus();
+          renderAll();
+        } catch (err) {
+          // Graceful fallback when opened directly via file://
+          state.meta = FALLBACK_DATA.meta;
+          state.articles = [...FALLBACK_DATA.articles];
+          state.sourceMode = 'fallback';
+          els.statLatency.textContent = 'local';
+
+          const draftRaw = !ignoreDraft && localStorage.getItem(STORAGE_DRAFT_KEY);
+          if (draftRaw) {
+            try {
+              const draft = JSON.parse(draftRaw);
+              if (Array.isArray(draft.articles) && draft.articles.length) {
+                state.articles = draft.articles;
+                state.hasLocalChanges = true;
+              }
+            } catch (_) {}
+          }
+
+          updateSyncStatus();
+          renderAll();
+        }
+      }
+
+      function updateSyncStatus() {
+        if (state.hasLocalChanges) {
+          els.syncDot.classList.add('warning');
+          els.syncText.innerHTML = `Локальный черновик CMS (${state.articles.length} ст.) • <strong>Скачайте news.json для публикации</strong>`;
+          return;
+        }
+        if (state.sourceMode === 'fetch') {
+          els.syncDot.classList.remove('warning');
+          els.syncText.innerHTML = `FETCH OK: <strong>news.json</strong> • ${state.articles.length} материалов синхронизировано`;
+        } else if (state.sourceMode === 'imported') {
+          els.syncDot.classList.remove('warning');
+          els.syncText.innerHTML = `Импортирован локальный <strong>news.json</strong> • ${state.articles.length} материалов`;
+        } else {
+          els.syncDot.classList.add('warning');
+          els.syncText.innerHTML = `Автономный режим (file://) • Откройте через HTTP-сервер для live-fetch или импортируйте news.json`;
+        }
+      }
+
+      /* =========================================================
+         6. RENDERING PIPELINE
+      ========================================================= */
+      function renderAll() {
+        renderStats();
+        renderHeroFeatured();
+        renderCategoryPills();
+        renderNewsGrid();
+        renderBookmarkBadge();
+        renderCmsTable();
+        els.cmsRawPre.textContent = buildExportJson();
+      }
+
+      function renderStats() {
+        const cats = new Set(state.articles.map((a) => a.category).filter(Boolean));
+        els.statTotal.textContent = state.articles.length;
+        els.statCategories.textContent = cats.size;
+      }
+
+      function renderHeroFeatured() {
+        if (!state.articles.length) return;
+        const featured = state.articles.find((a) => a.featured) || state.articles[0];
+        els.heroFeaturedCard.dataset.id = featured.id;
+        els.heroFeatImg.src = featured.image || IMAGE_PRESETS[0];
+        els.heroFeatImg.alt = featured.title;
+        els.heroFeatCat.textContent = featured.category;
+        els.heroFeatDate.textContent = `${formatRuDate(featured.date)} • ${featured.readTime || '4 мин'}`;
+        els.heroFeatTitle.textContent = featured.title;
+        els.heroFeatDesc.textContent = featured.subtitle;
+      }
+
+      function renderCategoryPills() {
+        const counts = new Map();
+        state.articles.forEach((a) => {
+          counts.set(a.category, (counts.get(a.category) || 0) + 1);
+        });
+
+        const categories = ['Все', ...counts.keys()];
+        els.categoryPills.innerHTML = categories
+          .map((cat) => {
+            const count = cat === 'Все' ? state.articles.length : counts.get(cat);
+            const isActive = state.activeCategory === cat && !state.onlySaved;
+            return `
+              <button class="filter-pill ${isActive ? 'active' : ''}" data-category="${escapeHtml(cat)}">
+                <span>${escapeHtml(cat)}</span>
+                <span class="pill-count">${count}</span>
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      function renderNewsGrid() {
+        const items = getFilteredArticles();
+        els.resultsCounter.textContent = state.onlySaved
+          ? `Избранное: ${items.length}`
+          : `Показано: ${items.length} из ${state.articles.length}`;
+
+        if (!items.length) {
+          els.newsGrid.innerHTML = `
+            <div class="empty-state">
+              <h3 style="font-family: var(--font-display); margin-bottom: 8px;">Материалы не найдены</h3>
+              <p style="color: var(--ink-secondary); margin-bottom: 18px;">Попробуйте изменить поисковый запрос или сбросить фильтр категорий.</p>
+              <button class="btn btn-secondary" id="btn-reset-filters">Сбросить фильтры</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById('btn-reset-filters');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              state.activeCategory = 'Все';
+              state.searchQuery = '';
+              state.onlySaved = false;
+              els.searchInput.value = '';
+              els.btnFilterSaved.classList.remove('btn-primary');
+              els.btnFilterSaved.classList.add('btn-secondary');
+              renderCategoryPills();
+              renderNewsGrid();
+            });
+          }
+          return;
+        }
+
+        els.newsGrid.innerHTML = items
+          .map((item) => {
+            const isSaved = state.bookmarks.has(item.id);
+            const tagsHtml = (item.tags || [])
+              .slice(0, 3)
+              .map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`)
+              .join('');
+
+            return `
+              <article class="news-card" data-id="${escapeHtml(item.id)}">
+                <div class="card-media">
+                  <img src="${escapeHtml(item.image || IMAGE_PRESETS[0])}" alt="${escapeHtml(item.title)}" loading="lazy" />
+                  <span class="card-cat">${escapeHtml(item.category)}</span>
+                  <button class="card-bookmark-btn ${isSaved ? 'saved' : ''}" data-bookmark="${escapeHtml(item.id)}" aria-label="Сохранить статью">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta">
+                    <span>${escapeHtml(formatRuDate(item.date))}</span>
+                    <span>•</span>
+                    <span>${escapeHtml(item.readTime || '4 мин')}</span>
+                  </div>
+                  <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                  <p class="card-excerpt">${escapeHtml(item.subtitle)}</p>
+                  <div class="card-tags">${tagsHtml}</div>
+                  <div class="card-footer">
+                    <span>${escapeHtml(item.author || 'Редакция')}</span>
+                    <span class="read-more-link">
+                      <span>Читать</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        attachCardSpotlight();
+      }
+
+      function attachCardSpotlight() {
+        const cards = els.newsGrid.querySelectorAll('.news-card');
+        cards.forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      function renderBookmarkBadge() {
+        const count = state.bookmarks.size;
+        els.bookmarkCount.textContent = count;
+        els.bookmarkCount.classList.toggle('visible', count > 0);
+      }
+
+      /* =========================================================
+         7. ARTICLE READER MODAL
+      ========================================================= */
+      function openReader(articleId) {
+        const item = state.articles.find((a) => a.id === articleId);
+        if (!item) return;
+
+        state.currentReaderId = item.id;
+        item.views = (item.views || 0) + 1;
+
+        els.readerImg.src = item.image || IMAGE_PRESETS[0];
+        els.readerImg.alt = item.title;
+        els.readerCat.textContent = item.category;
+        els.readerMeta.textContent = `${formatRuDate(item.date)} • ${item.author || 'Редакция'} • ${item.readTime || '4 мин'}`;
+        els.readerTitle.textContent = item.title;
+        els.readerSubtitle.textContent = item.subtitle;
+
+        const paragraphs = Array.isArray(item.content) ? item.content : [String(item.content || '')];
+        els.readerContent.innerHTML = paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+
+        els.readerTags.innerHTML = (item.tags || [])
+          .map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`)
+          .join('');
+
+        updateReaderBookmarkBtn();
+        els.readerModal.classList.add('open');
+        els.readerModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        if (location.hash !== `#${item.id}`) {
+          history.replaceState(null, '', `#${item.id}`);
+        }
+      }
+
+      function closeReader() {
+        els.readerModal.classList.remove('open');
+        els.readerModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+
+      function updateReaderBookmarkBtn() {
+        const saved = state.bookmarks.has(state.currentReaderId);
+        els.readerBookmarkBtn.textContent = saved ? '★ В избранном' : '☆ Сохранить';
+        els.readerBookmarkBtn.classList.toggle('btn-primary', saved);
+        els.readerBookmarkBtn.classList.toggle('btn-secondary', !saved);
+      }
+
+      function toggleBookmark(id) {
+        if (state.bookmarks.has(id)) {
+          state.bookmarks.delete(id);
+          showToast('Удалено из избранного');
+        } else {
+          state.bookmarks.add(id);
+          showToast('Сохранено в избранное');
+        }
+        localStorage.setItem(STORAGE_BOOKMARKS_KEY, JSON.stringify([...state.bookmarks]));
+        renderBookmarkBadge();
+        renderNewsGrid();
+        if (state.currentReaderId === id) updateReaderBookmarkBtn();
+      }
+
+      /* =========================================================
+         8. CMS STUDIO LOGIC
+      ========================================================= */
+      function openCms(tabName = 'create') {
+        switchCmsTab(tabName);
+        els.cmsModal.classList.add('open');
+        els.cmsModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCms() {
+        els.cmsModal.classList.remove('open');
+        els.cmsModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      function switchCmsTab(tabName) {
+        document.querySelectorAll('.cms-tab').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.cmsTab === tabName);
+        });
+        document.getElementById('cms-tab-create').hidden = tabName !== 'create';
+        document.getElementById('cms-tab-manage').hidden = tabName !== 'manage';
+        document.getElementById('cms-tab-raw').hidden = tabName !== 'raw';
+      }
+
+      function renderCmsPresets() {
+        els.presetThumbs.innerHTML = IMAGE_PRESETS.map(
+          (url) => `
+            <button type="button" class="preset-thumb" data-preset="${escapeHtml(url)}" title="Выбрать обложку">
+              <img src="${escapeHtml(url)}" alt="Пресет" />
+            </button>
+          `
+        ).join('');
+      }
+
+      function renderCmsTable() {
+        els.cmsArticlesTbody.innerHTML = state.articles
+          .map(
+            (a) => `
+            <tr>
+              <td style="font-family: var(--font-mono); font-size: 0.76rem; white-space: nowrap;">${escapeHtml(formatRuDate(a.date))}</td>
+              <td style="font-weight: 600;">${escapeHtml(a.title)}</td>
+              <td><span class="tag-chip">${escapeHtml(a.category)}</span></td>
+              <td style="white-space: nowrap;">
+                <button class="micro-btn" data-cms-feature="${escapeHtml(a.id)}" title="Сделать главным">
+                  ${a.featured ? '★ Главное' : '☆ В Hero'}
+                </button>
+                <button class="micro-btn" data-cms-delete="${escapeHtml(a.id)}" style="color: var(--danger);" title="Удалить">
+                  Удалить
+                </button>
+              </td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+
+      function persistLocalDraft() {
+        state.hasLocalChanges = true;
+        localStorage.setItem(
+          STORAGE_DRAFT_KEY,
+          JSON.stringify({ articles: state.articles })
+        );
+        updateSyncStatus();
+        renderAll();
+      }
+
+      /* =========================================================
+         9. EVENT LISTENERS
+      ========================================================= */
+      // Smooth scrolling for internal anchors
+      document.querySelectorAll('a[data-smooth]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href');
+          if (!targetId || !targetId.startsWith('#')) return;
+          const target = document.querySelector(targetId);
+          if (!target) return;
+          e.preventDefault();
+          const y = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        });
+      });
+
+      // Scroll progress & sticky header & back to top
+      window.addEventListener('scroll', () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        els.scrollProgress.style.width = `${progress}%`;
+        els.siteHeader.classList.toggle('scrolled', window.scrollY > 18);
+        els.backToTop.classList.toggle('visible', window.scrollY > 420);
+      });
+
+      els.backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Category filtering
+      els.categoryPills.addEventListener('click', (e) => {
+        const pill = e.target.closest('.filter-pill');
+        if (!pill) return;
+        state.onlySaved = false;
+        els.btnFilterSaved.classList.remove('btn-primary');
+        els.btnFilterSaved.classList.add('btn-secondary');
+        state.activeCategory = pill.dataset.category;
+        renderCategoryPills();
+        renderNewsGrid();
+      });
+
+      // Search & Sort
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderNewsGrid();
+      });
+
+      els.sortSelect.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderNewsGrid();
+      });
+
+      // Saved filter toggle
+      els.btnFilterSaved.addEventListener('click', () => {
+        state.onlySaved = !state.onlySaved;
+        els.btnFilterSaved.classList.toggle('btn-primary', state.onlySaved);
+        els.btnFilterSaved.classList.toggle('btn-secondary', !state.onlySaved);
+        renderCategoryPills();
+        renderNewsGrid();
+        document.getElementById('feed').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Card clicks & Bookmarks
+      els.newsGrid.addEventListener('click', (e) => {
+        const bmBtn = e.target.closest('[data-bookmark]');
+        if (bmBtn) {
+          e.stopPropagation();
+          toggleBookmark(bmBtn.dataset.bookmark);
+          return;
+        }
+        const card = e.target.closest('.news-card');
+        if (card) {
+          openReader(card.dataset.id);
+        }
+      });
+
+      els.heroFeaturedCard.addEventListener('click', () => {
+        if (els.heroFeaturedCard.dataset.id) {
+          openReader(els.heroFeaturedCard.dataset.id);
+        }
+      });
+
+      // Reader modal actions
+      els.readerClose.addEventListener('click', closeReader);
+      els.readerModal.addEventListener('click', (e) => {
+        if (e.target === els.readerModal) closeReader();
+      });
+
+      els.readerBookmarkBtn.addEventListener('click', () => {
+        if (state.currentReaderId) toggleBookmark(state.currentReaderId);
+      });
+
+      els.readerShareBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast('Ссылка на статью скопирована');
+        } catch {
+          showToast('Скопируйте адрес из строки браузера');
+        }
+      });
+
+      els.readerNextBtn.addEventListener('click', () => {
+        const list = getFilteredArticles();
+        const idx = list.findIndex((a) => a.id === state.currentReaderId);
+        const next = list[(idx + 1) % list.length];
+        if (next) openReader(next.id);
+      });
+
+      // Refresh & Import JSON
+      els.btnRefresh.addEventListener('click', () => {
+        loadNewsFeed(false);
+        showToast('Лента обновлена из news.json');
+      });
+
+      els.quickImportInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed.articles)) throw new Error('Invalid schema');
+            state.meta = parsed.meta || {};
+            state.articles = parsed.articles;
+            state.sourceMode = 'imported';
+            state.hasLocalChanges = false;
+            localStorage.removeItem(STORAGE_DRAFT_KEY);
+            updateSyncStatus();
+            renderAll();
+            showToast(`Загружено статей: ${parsed.articles.length}`);
+          } catch {
+            showToast('Ошибка: файл не соответствует формату news.json');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // CMS Open / Close / Tabs
+      document.getElementById('btn-open-cms').addEventListener('click', () => openCms('create'));
+      document.getElementById('btn-hero-cms').addEventListener('click', () => openCms('create'));
+      document.getElementById('btn-workflow-cms').addEventListener('click', () => openCms('create'));
+      els.cmsClose.addEventListener('click', closeCms);
+      els.cmsModal.addEventListener('click', (e) => {
+        if (e.target === els.cmsModal) closeCms();
+      });
+
+      document.querySelectorAll('.cms-tab').forEach((tab) => {
+        tab.addEventListener('click', () => switchCmsTab(tab.dataset.cmsTab));
+      });
+
+      // Preset image selection
+      els.presetThumbs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset]');
+        if (!btn) return;
+        document.getElementById('f-image').value = btn.dataset.preset;
+        showToast('Обложка выбрана');
+      });
+
+      // Create new article via CMS
+      els.cmsForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('f-title').value.trim();
+        const subtitle = document.getElementById('f-subtitle').value.trim();
+        const category = document.getElementById('f-category').value;
+        const author = document.getElementById('f-author').value.trim() || 'Редакция KINETIC';
+        const readTime = document.getElementById('f-readtime').value.trim() || '4 мин';
+        const image = document.getElementById('f-image').value.trim() || IMAGE_PRESETS[0];
+        const tags = document
+          .getElementById('f-tags')
+          .value.split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
+        const content = document
+          .getElementById('f-content')
+          .value.split(/\n+/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+        const featured = document.getElementById('f-featured').checked;
+
+        if (featured) {
+          state.articles.forEach((a) => {
+            a.featured = false;
+          });
+        }
+
+        const now = new Date();
+        const id = `ht-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(
+          now.getDate()
+        ).padStart(2, '0')}-${String(Math.floor(Math.random() * 900 + 100))}`;
+
+        const newArticle = {
+          id,
+          title,
+          subtitle,
+          category,
+          date: now.toISOString(),
+          readTime,
+          author,
+          featured,
+          views: 1,
+          image,
+          tags: tags.length ? tags : [category],
+          content
+        };
+
+        state.articles.unshift(newArticle);
+        persistLocalDraft();
+        els.cmsForm.reset();
+        document.getElementById('f-author').value = 'Редакция KINETIC';
+        document.getElementById('f-readtime').value = '4 мин';
+        document.getElementById('f-image').value = IMAGE_PRESETS[0];
+
+        switchCmsTab('manage');
+        showToast('Новость добавлена! Скачайте news.json для сохранения на сервере');
+      });
+
+      // CMS Manage Actions
+      els.cmsArticlesTbody.addEventListener('click', (e) => {
+        const featBtn = e.target.closest('[data-cms-feature]');
+        if (featBtn) {
+          const id = featBtn.dataset.cmsFeature;
+          state.articles.forEach((a) => {
+            a.featured = a.id === id;
+          });
+          persistLocalDraft();
+          showToast('Главный материал обновлён');
+          return;
+        }
+        const delBtn = e.target.closest('[data-cms-delete]');
+        if (delBtn) {
+          const id = delBtn.dataset.cmsDelete;
+          state.articles = state.articles.filter((a) => a.id !== id);
+          persistLocalDraft();
+          showToast('Статья удалена из списка');
+        }
+      });
+
+      document.getElementById('cms-download-json').addEventListener('click', downloadJsonFile);
+      document.getElementById('btn-download-json-direct').addEventListener('click', downloadJsonFile);
+
+      async function copyJsonToClipboard() {
+        try {
+          await navigator.clipboard.writeText(buildExportJson());
+          showToast('Весь JSON скопирован в буфер обмена');
+        } catch {
+          showToast('Не удалось скопировать автоматически');
+        }
+      }
+
+      document.getElementById('cms-copy-json').addEventListener('click', copyJsonToClipboard);
+      document.getElementById('cms-copy-raw').addEventListener('click', copyJsonToClipboard);
+
+      document.getElementById('cms-reset-local').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_DRAFT_KEY);
+        state.hasLocalChanges = false;
+        loadNewsFeed(true);
+        showToast('Локальный черновик сброшен до исходного news.json');
+      });
+
+      document.getElementById('btn-copy-template').addEventListener('click', async () => {
+        const text = document.getElementById('json-template-code').textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Шаблон статьи скопирован');
+        } catch {
+          showToast('Скопируйте шаблон вручную');
+        }
+      });
+
+      // ESC key closes modals
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeReader();
+          closeCms();
+        }
+      });
+
+      /* =========================================================
+         10. SCROLL REVEAL OBSERVER
+      ========================================================= */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      /* =========================================================
+         11. INTERACTIVE LIGHT-THEME CANVAS ANIMATION
+      ========================================================= */
+      function initHeroCanvas() {
+        const canvas = document.getElementById('tech-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const nodes = [];
+        const pulses = [];
+        const mouse = { x: -9999, y: -9999, active: false };
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          width = rect.width;
+          height = rect.height;
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const targetCount = Math.min(64, Math.max(26, Math.floor((width * height) / 16000)));
+          nodes.length = 0;
+          for (let i = 0; i < targetCount; i++) {
+            nodes.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.45,
+              vy: (Math.random() - 0.5) * 0.45,
+              r: Math.random() * 1.8 + 1.4
+            });
+          }
+        }
+
+        canvas.parentElement.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          mouse.active = true;
+        });
+
+        canvas.parentElement.addEventListener('mouseleave', () => {
+          mouse.active = false;
+        });
+
+        canvas.parentElement.addEventListener('click', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          pulses.push({
+            x: e.clientX - rect.left,
+            y: e.clientY - rect.top,
+            radius: 4,
+            alpha: 0.45
+          });
+        });
+
+        function tick() {
+          ctx.clearRect(0, 0, width, height);
+
+          // Update & draw nodes
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+
+            if (mouse.active) {
+              const dx = mouse.x - n.x;
+              const dy = mouse.y - n.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 160 && dist > 1) {
+                n.x += (dx / dist) * 0.35;
+                n.y += (dy / dist) * 0.35;
+              }
+            }
+
+            // Connect nearby nodes
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const d = Math.hypot(n.x - m.x, n.y - m.y);
+              if (d < 135) {
+                const alpha = (1 - d / 135) * 0.22;
+                ctx.strokeStyle = `rgba(148, 163, 184, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.stroke();
+              }
+            }
+
+            // Connect node to cursor with cobalt highlight
+            if (mouse.active) {
+              const md = Math.hypot(mouse.x - n.x, mouse.y - n.y);
+              if (md < 170) {
+                const alpha = (1 - md / 170) * 0.38;
+                ctx.strokeStyle = `rgba(37, 99, 235, ${alpha})`;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.stroke();
+              }
+            }
+
+            ctx.fillStyle = mouse.active && Math.hypot(mouse.x - n.x, mouse.y - n.y) < 170
+              ? 'rgba(37, 99, 235, 0.78)'
+              : 'rgba(148, 163, 184, 0.65)';
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Click shockwave pulses
+          for (let p = pulses.length - 1; p >= 0; p--) {
+            const wave = pulses[p];
+            wave.radius += 4.5;
+            wave.alpha *= 0.94;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${wave.alpha})`;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
+            ctx.stroke();
+            if (wave.alpha < 0.02) pulses.splice(p, 1);
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        requestAnimationFrame(tick);
+      }
+
+      /* =========================================================
+         12. BOOTSTRAP
+      ========================================================= */
+      renderCmsPresets();
+      initHeroCanvas();
+      loadNewsFeed().then(() => {
+        // Open deep-linked article if hash matches an article ID
+        const hashId = location.hash.slice(1);
+        if (hashId && state.articles.some((a) => a.id === hashId)) {
+          openReader(hashId);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
